@@ -1083,7 +1083,7 @@ library (D26), cuando gold empezó a leer silver por SQL.
   federada para GitHub atada al **environment** `oil-prod`, no a la rama: solo un job aprobado
   obtiene el token.
   - El subject usa los IDs inmutables de cuenta y repo,
-    `repo:LuisRodriguezzz@131310791/fabric-oil-lakehouse@1451767323:environment:oil-prod`. Es el
+    `repo:Lu1sRodriguez99@131310791/fabric-oil-lakehouse@1451767323:environment:oil-prod`. Es el
     formato nuevo: el repo emite `use_immutable_subject: true`, y el formato viejo
     `repo:<owner>/<repo>:…` no coincidiría.
 - **Permisos mínimos en Fabric:**

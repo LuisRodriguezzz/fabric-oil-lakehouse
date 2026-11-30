@@ -21,7 +21,7 @@ WORKSPACE = "oil-dev"
 CONEXION = os.environ.get("FABRIC_GIT_CONNECTION", "luis-github")
 REPO = {
     "gitProviderType": "GitHub",
-    "ownerName": "LuisRodriguezzz",
+    "ownerName": "Lu1sRodriguez99",
     "repositoryName": "fabric-oil-lakehouse",
     "branchName": "main",
     "directoryName": "/fabric",
