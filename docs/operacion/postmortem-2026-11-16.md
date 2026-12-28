@@ -21,7 +21,7 @@ hasta las 17:34, cuando una corrida manual terminó bien.
 | 12:01 a 13:25 | 69 llamadas fallidas: 23 fuentes × 3 intentos (`retry: 2`, 60 s de espera). Todas con el mismo error |
 | 13:25:38 | `pl_ingesta` termina en *Failed* |
 | — | El aviso de falla configurado en el schedule no llegó al Gmail |
-| 17:20 | Luis relanza a mano |
+| 17:20 | Se relanza a mano |
 | 17:34 | La corrida manual termina bien |
 
 ## Qué decía el error

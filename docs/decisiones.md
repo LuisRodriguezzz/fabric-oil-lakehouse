@@ -82,7 +82,7 @@ Azure"). Cada decisión dice cómo sería en Azure; el resumen está en el READM
   `microsoft/terraform-provider-fabric`).
 - **En Azure:** Bicep o ARM templates, que son lo nativo, o la CLI `az`.
 
-### D7. Autenticación: tu usuario de Microsoft Entra ID, por ahora
+### D7. Autenticación: un usuario de Microsoft Entra ID, por ahora
 
 - Los scripts piden un token de Entra ID con `azure-identity`, con **código de dispositivo**: la
   primera vez imprimen una dirección y un código para iniciar sesión, y después toman el token de
@@ -321,7 +321,7 @@ fuente sume columnas es un caso muy común.
   `20.206.89.10`): el nombre del portal resuelve (`168.101.26.134`), pero las conexiones a los
   puertos 80 y 443 se cortan a los 15 s; `learn.microsoft.com` responde en 0,3 s. Desde una red
   de Argentina el portal responde. La causa exacta (filtro de IPs del portal) es una deducción.
-- **La decisión:** un *on-premises data gateway* en la compu de Luis. El gateway sale hacia
+- **La decisión:** un *on-premises data gateway* en una PC de Argentina. El gateway sale hacia
   Azure y toma el trabajo: no hay que abrir puertos de entrada. La Web y la Copy usan conexiones
   "a través del gateway" (`oil-portal-energia-api-gw`, `oil-portal-energia-http-gw`); el Lookup,
   el stored procedure y el notebook siguen en la nube.
@@ -399,7 +399,7 @@ fuente sume columnas es un caso muy común.
 - **Conexiones:** viven en el tenant, no se despliegan y el pipeline las nombra por GUID.
   `fabric/parameter.yml` lista las tres y su valor por ambiente. En el laboratorio prod usa las
   mismas (misma fuente, mismo gateway); en una empresa tendría las suyas.
-- **Identidad:** en la compu, tu usuario. En CI/CD, un service principal que entra sin contraseña
+- **Identidad:** en la compu, un usuario. En CI/CD, un service principal que entra sin contraseña
   (*workload identity federation* u OIDC). Ese service principal tiene que ser Contributor de
   `oil-prod`, y además hay que prender el switch de tenant "Service principals can use Fabric
   APIs".
@@ -418,8 +418,8 @@ fuente sume columnas es un caso muy común.
     la vista, el stored procedure y las restricciones. Los datos no viajan: `control.fuente` de
     prod está vacía y los lakehouses de prod, sin datos.
   - `oil-prod` no está conectado a Git, igual que el ADF de prod: solo recibe despliegues.
-- **Pendiente:** correr `scripts/desplegar.py` (el despliegue por código). El sistema lo frenó como
-  "despliegue a producción" y necesita el OK explícito de Luis.
+- **Pendiente:** correr `scripts/desplegar.py` (el despliegue por código), que va con aprobación.
+  Quedó hecho con la D39.
 - **En Azure:** es el release de Azure DevOps que despliega el ARM template de ADF con una
   service connection y aprobación. Para Fabric desde Azure DevOps sería este mismo script.
 
@@ -959,7 +959,7 @@ library (D26), cuando gold empezó a leer silver por SQL.
   - La salida es una *custom action* que dispara un flujo de Power Automate. Se armó
     (`act_oil` con la regla `pl_ingesta_falla`, flujo con el conector Mail), pero el disparador
     *When an activator rule is triggered* pide **Power Automate Premium**.
-  - Luis decidió no activar pruebas: la regla queda sin prender y el flujo sin correr.
+  - No se activó una licencia de prueba: la regla queda sin prender y el flujo sin correr.
   - En su lugar, el **chequeo diario a las 13:00** del runbook.
   - En una empresa, el usuario tiene buzón o Teams, o la licencia Premium.
   - Alternativa descartada: un webhook desde `pl_ingesta` (Discord, Telegram o ntfy). Solo cubre
