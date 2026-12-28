@@ -10,8 +10,8 @@ Marcas: **verificado** = leído en Microsoft Learn o probado en este proyecto;
 ### D1. El mismo dominio que los proyectos de AWS y Databricks
 
 Producción mensual por pozo y padrón de pozos con su primera producción, de la Secretaría de
-Energía. El objetivo es aprender el stack de Azure del aviso: con el mismo dominio, lo único nuevo
-es la tecnología, y las tres implementaciones se pueden comparar pieza por pieza.
+Energía. Con el mismo dominio, lo único nuevo es la tecnología, y las tres implementaciones se
+pueden comparar pieza por pieza.
 
 ### D2. Fabric en lugar de Azure, con la equivalencia anotada
 
@@ -77,8 +77,8 @@ Azure"). Cada decisión dice cómo sería en Azure; el resumen está en el READM
 - `scripts/plataforma.py` crea los workspaces de cada ambiente y los asigna a la capacidad. Si ya
   existen, no los toca.
 - **Por qué no a mano:** lo que se hace a mano no se puede repetir ni revisar.
-- **Por qué no Terraform:** el aviso no lo pide. Microsoft lo documenta para Fabric, pero el
-  proveedor "no está cubierto por las políticas de soporte de Microsoft" (verificado, README de
+- **Por qué no Terraform:** Microsoft lo documenta para Fabric, pero el proveedor "no está cubierto
+  por las políticas de soporte de Microsoft" (verificado, README de
   `microsoft/terraform-provider-fabric`).
 - **En Azure:** Bicep o ARM templates, que son lo nativo, o la CLI `az`.
 
